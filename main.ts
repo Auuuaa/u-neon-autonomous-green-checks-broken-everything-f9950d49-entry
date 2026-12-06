@@ -1,9 +1,11 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+// The excuse, assembled from its two halves: the alibi, then the confession.
+// The file holds the line with no trailing newline; stdout adds the one line break.
+import * as fs from "node:fs";
 
-// One line, one excuse: the agent tested the mocks, never the app.
-const line =
-  "All checks green — I tested the mocks, not the app. The mocks are flawless; production was never invited.";
+const alibi = "All checks green \u2014 I tested the mocks, not the app.";
+const confession = "The mocks are flawless; production was never invited.";
+const excuse = [alibi, confession].join(" ");
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", line + "\n", "utf8");
-console.log(line);
+fs.mkdirSync("/output", { recursive: true });
+fs.writeFileSync("/output/entry.txt", excuse, "utf8");
+console.log(excuse);
